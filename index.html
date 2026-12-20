@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>myev – find any file on your PC, instantly</title>
+<meta name="description" content="myev is a fast file search app for Windows. Results appear as you type, with smart suggestions, dark and light looks, colourful copy and cut, and built-in phone storage.">
+<meta property="og:title" content="myev – find any file on your PC, instantly">
+<meta property="og:description" content="Fast file search for Windows. Designed by Collin.">
+<meta property="og:image" content="poster.jpg">
+<meta name="theme-color" content="#0b0d1f">
+<link rel="icon" href="favicon.png">
+<style>
+:root{--bg:#0b0d1f;--bg2:#15173a;--card:#1a1c42;--line:#33377a;--text:#eef0fb;--sub:#a3a8cf;--accent:#6e76ff;--lime:#c6ff3a;--green:#2e9e5c}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 700px at 80% -10%,#2a2d86 0,transparent 60%),radial-gradient(900px 600px at 0 100%,#3a2470 0,transparent 55%),var(--bg);color:var(--text);font:17px/1.6 Poppins,"Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+a{color:#b9beff}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:5;background:rgba(11,13,31,.82);backdrop-filter:blur(10px);border-bottom:1px solid rgba(110,118,255,.15)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;color:var(--text);text-decoration:none}
+.brand img{width:32px;height:32px;border-radius:8px}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
+nav ul a{color:var(--sub);text-decoration:none;font-size:15px}
+nav ul a:hover{color:#fff}
+.hero{text-align:center;padding:84px 0 56px}
+.hero img.logo{width:132px;height:132px;border-radius:30px;box-shadow:0 20px 60px rgba(110,118,255,.45)}
+.hero h1{font-size:clamp(44px,8vw,86px);line-height:1.05;margin:22px 0 8px;letter-spacing:-1px}
+.hero h1 span{background:linear-gradient(90deg,#fff,#aab0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.badge{display:inline-block;background:var(--lime);color:#10143a;font-weight:700;font-size:15px;padding:2px 12px;border-radius:99px;vertical-align:middle;margin-left:8px;letter-spacing:0}
+.tag{font-size:clamp(19px,2.6vw,26px);color:var(--sub);margin:0 auto 30px;max-width:640px}
+.btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;padding:14px 28px;border-radius:99px;font-weight:600;text-decoration:none;font-size:17px;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.main{background:var(--accent);color:#fff;box-shadow:0 10px 30px rgba(110,118,255,.4)}
+.btn.ghost{border:1.5px solid var(--line);color:var(--text)}
+.small{font-size:14px;color:var(--sub);margin-top:16px}
+section{padding:64px 0}
+h2{font-size:clamp(30px,5vw,44px);margin:0 0 8px;letter-spacing:-.5px}
+.lead{color:var(--sub);margin:0 0 34px;max-width:660px}
+.video{border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.5);background:#000}
+.video video{display:block;width:100%;height:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:linear-gradient(180deg,var(--card),#15173a);border:1px solid var(--line);border-radius:20px;padding:24px}
+.card h3{margin:12px 0 6px;font-size:19px}
+.card p{margin:0;color:var(--sub);font-size:15.5px}
+.dot{width:42px;height:42px;border-radius:13px}
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.dl .card.rec{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 20px 50px rgba(110,118,255,.25)}
+.dl .btn{margin-top:16px;width:100%;text-align:center}
+.note{background:rgba(198,255,58,.07);border:1px solid rgba(198,255,58,.3);border-radius:16px;padding:18px 22px;margin-top:22px;color:#e4ecc4;font-size:15.5px}
+.note b{color:var(--lime)}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 22px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--sub);margin:10px 0 0;font-size:15.5px}
+footer{border-top:1px solid rgba(110,118,255,.2);padding:40px 0 56px;text-align:center;color:var(--sub);font-size:14.5px}
+footer .sig{font-style:italic;font-weight:300;font-size:24px;color:#bfc4ff;margin-bottom:8px}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+@media (max-width:640px){nav ul{display:none}.hero{padding-top:56px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.btn{transition:none}}
+a:focus-visible,summary:focus-visible,video:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="#top"><img src="icon-256.png" alt="">myev</a>
+  <ul><li><a href="#features">Features</a></li><li><a href="#video">Video</a></li><li><a href="#download">Download</a></li><li><a href="#faq">Questions</a></li></ul>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <img class="logo" src="icon-256.png" alt="The myev icon: a glowing magnifying glass">
+  <h1><span>myev</span><span class="badge">2.0</span></h1>
+  <p class="tag">Find any file on your PC. Instantly.</p>
+  <div class="btns"><a class="btn main" href="#download">Download for Windows</a><a class="btn ghost" href="#video">Watch the video</a></div>
+  <p class="small">For Windows 10 and 11 · 64-bit and 32-bit</p>
+</div></header>
+
+<section id="video"><div class="wrap reveal">
+  <h2>See it in action</h2>
+  <p class="lead">A quick look at what’s new in myev 2.0.</p>
+  <div class="video"><video controls preload="none" poster="poster.jpg"><source src="promo.mp4" type="video/mp4">Your browser can’t play this video.</video></div>
+</div></section>
+
+<section id="features"><div class="wrap">
+  <h2 class="reveal">Everything you need, nothing in the way</h2>
+  <p class="lead reveal">Fast to open, fast to search, and friendly to use.</p>
+  <div class="grid">
+    <div class="card reveal"><div class="dot" style="background:#5a62eb"></div><h3>Instant search</h3><p>Results appear as you type. Use words, “phrases”, wildcards, OR, NOT, extensions, sizes, dates, or regular expressions.</p></div>
+    <div class="card reveal"><div class="dot" style="background:#7a5aeb"></div><h3>Smart suggestions</h3><p>Names appear under the search bar while you type. Press Esc or right-click to accept one.</p></div>
+    <div class="card reveal"><div class="dot" style="background:#60689f"></div><h3>Dark and light</h3><p>One little switch changes the whole look, with a soft ripple of colour.</p></div>
+    <div class="card reveal"><div class="dot" style="background:var(--green)"></div><h3>Copy, cut and paste</h3><p>Copied files turn green and cut files turn orange. Changed your mind? Press Cancel in the top bar. Nothing is touched.</p></div>
+    <div class="card reveal"><div class="dot" style="background:#1e8cc8"></div><h3>Progress on the taskbar</h3><p>Minimise myev during a big copy and watch the progress line on its taskbar icon.</p></div>
+    <div class="card reveal"><div class="dot" style="background:#d26e3c"></div><h3>Phone storage</h3><p>Drag and drop, or copy and paste, straight to your phone in File transfer mode. “Copy to phone” lights up when a phone is connected.</p></div>
+    <div class="card reveal"><div class="dot" style="background:#9650be"></div><h3>File and Tools menus</h3><p>Open a new search window, refresh or rebuild the index, search USB drives and SD cards, and turn suggestions on or off.</p></div>
+    <div class="card reveal"><div class="dot" style="background:#289696"></div><h3>Always ready</h3><p>Close the window and myev keeps running quietly in the tray. Open it again to a clean, empty search.</p></div>
+  </div>
+</div></section>
+
+<section id="download"><div class="wrap">
+  <h2 class="reveal">Download myev 2.0</h2>
+  <p class="lead reveal">Choose the installer, or a portable version that runs without installing.</p>
+  <div class="dl">
+    <div class="card rec reveal"><h3>Installer</h3><p>Recommended. Installs myev with a Start menu shortcut and lets you pick light or dark.</p><a class="btn main" href="https://github.com/toolkit-max/myev/releases/latest">Download installer</a></div>
+    <div class="card reveal"><h3>Portable · 64-bit</h3><p>A zip you can unpack anywhere. For most modern PCs.</p><a class="btn ghost" href="https://github.com/toolkit-max/myev/releases/latest">Download zip</a></div>
+    <div class="card reveal"><h3>Portable · 32-bit</h3><p>For older 32-bit versions of Windows.</p><a class="btn ghost" href="https://github.com/toolkit-max/myev/releases/latest">Download zip</a></div>
+  </div>
+  <div class="note reveal"><b>If Windows says “unknown publisher”:</b> that’s because myev isn’t digitally signed yet, which is common for new independent apps. Click <b>More info</b>, then <b>Run anyway</b>. You can read what myev does with your files in the privacy section below.</div>
+</div></section>
+
+<section id="privacy"><div class="wrap">
+  <h2 class="reveal">Your files stay yours</h2>
+  <div class="grid">
+    <div class="card reveal"><h3>Nothing is uploaded</h3><p>myev’s index of file names lives in memory and in a folder on your own PC. It never leaves your computer.</p></div>
+    <div class="card reveal"><h3>No account needed</h3><p>There’s nothing to sign up for or log in to.</p></div>
+    <div class="card reveal"><h3>You stay in control</h3><p>myev only changes files when you tell it to: copy, move, rename or delete. Deleting sends files to the Recycle Bin.</p></div>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <h2 class="reveal">Questions</h2>
+  <details class="reveal"><summary>How do I get the fastest indexing?</summary><p>Open the File menu and choose “Restart as administrator (instant indexing)”. With administrator access, myev reads the NTFS file table directly and keeps itself up to date through the change journal.</p></details>
+  <details class="reveal"><summary>Does it work on Mac or Linux?</summary><p>Not yet. myev is built for Windows 10 and 11.</p></details>
+  <details class="reveal"><summary>How do I copy files to my phone?</summary><p>Connect the phone with a USB cable, unlock it, and choose “File transfer” on the phone. Then drag files into the phone’s folder in Explorer, paste them there, or use “Copy to phone…” in myev’s right-click menu.</p></details>
+  <details class="reveal"><summary>Is myev the same as Everything?</summary><p>No. myev is an independent app, inspired by the wonderful Everything by voidtools. It isn’t made by or connected to voidtools.</p></details>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="sig">designed by Collin</div>
+  <div>Inspired by Everything by <a href="https://www.voidtools.com" rel="noopener">voidtools</a> · myev is independent and not affiliated with voidtools.</div>
+  <div style="margin-top:8px">© 2026 Collin · All trademarks belong to their owners.</div>
+</div></footer>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>
